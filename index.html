@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>استبيان احترافي</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(135deg,#0f0f0f,#1f1f1f);
+    color: white;
+    margin: 0;
+}
+
+.container {
+    max-width: 650px;
+    margin: 30px auto;
+    background: #1a1a1a;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0,255,150,0.2);
+}
+
+h2 {
+    text-align: center;
+    color: #00ff99;
+}
+
+/* progress */
+.progress {
+    width: 100%;
+    background: #333;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.progress-bar {
+    height: 10px;
+    width: 0%;
+    background: #00ff99;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+/* spacing */
+.question {
+    margin-bottom: 25px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    background: #2a2a2a;
+    color: white;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(45deg,#00ff99,#00cc88);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* popup */
+.popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.popup-box {
+    background: #1a1a1a;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>استبيان الطلاب</h2>
+
+<div class="progress">
+<div class="progress-bar" id="bar"></div>
+</div>
+
+<form id="form">
+
+<div class="question"><input type="text" placeholder="الاسم" id="name" required></div>
+<div class="question"><input type="number" placeholder="العمر" id="age" required></div>
+<div class="question"><input type="text" placeholder="الدولة" id="country" required></div>
+<div class="question"><input type="text" placeholder="المدينة" id="city" required></div>
+<div class="question"><input type="text" placeholder="مكان الدراسة" id="study" required></div>
+<div class="question"><input type="text" placeholder="التخصص" id="major" required></div>
+
+<div class="question">
+<select id="level" required>
+<option value="">المرحلة الدراسية</option>
+<option>ثانوي</option>
+<option>جامعي</option>
+</select>
+</div>
+
+<div class="question"><input type="number" placeholder="ساعات استخدام الهاتف" id="phone" required></div>
+<div class="question"><textarea placeholder="هدفك في المستقبل" id="goal" required></textarea></div>
+<div class="question"><textarea placeholder="ملاحظات" id="notes" required></textarea></div>
+<div class="question"><input type="email" placeholder="بريدك الإلكتروني" id="email" required></div>
+
+<button type="submit">إرسال</button>
+
+</form>
+</div>
+
+<!-- popup -->
+<div class="popup" id="popup">
+<div class="popup-box">
+<h3>✅ شكراً على المعلومات</h3>
+</div>
+</div>
+
+<script>
+let inputs = document.querySelectorAll("input, textarea, select");
+let bar = document.getElementById("bar");
+
+function updateProgress() {
+    let filled = 0;
+    inputs.forEach(i => {
+        if (i.value.trim() !== "") filled++;
+    });
+    let percent = (filled / inputs.length) * 100;
+    bar.style.width = percent + "%";
+}
+
+inputs.forEach(i => {
+    i.addEventListener("input", updateProgress);
+});
+
+document.getElementById("form").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    // التحقق من تعبئة كل الحقول
+    for (let i of inputs) {
+        if (i.value.trim() === "") {
+            alert("⚠️ يرجى تعبئة جميع الحقول");
+            return;
+        }
+    }
+
+    // رسالة واتساب
+    let message =
+`استبيان جديد:
+الاسم: ${name.value}
+العمر: ${age.value}
+الدولة: ${country.value}
+المدينة: ${city.value}
+الدراسة: ${study.value}
+التخصص: ${major.value}
+المرحلة: ${level.value}
+الهاتف: ${phone.value}
+الهدف: ${goal.value}
+ملاحظات: ${notes.value}
+البريد: ${email.value}`;
+
+    // رقمك هنا (غيره)
+    
+let phoneNumber = "249118944652";
+
+    let url = "https://wa.me/" + phoneNumber + "?text=" + encodeURIComponent(message);
+
+    // popup
+    document.getElementById("popup").style.display = "flex";
+
+    setTimeout(() => {
+        window.open(url, "_blank");
+    }, 1500);
+});
+</script>
+
+</body>
+</html>
